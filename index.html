@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="en">
 
 <head>
     <meta charset="UTF-8">
@@ -7,85 +7,148 @@
     <title>Daniel Meireles | Senior SRE & Cloud Architect</title>
     <style>
         :root {
-            --bg-color: #0f172a;
-            --card-bg: #1e293b;
-            --accent: #38bdf8;
-            --accent-hover: #0284c7;
-            --text-main: #f8fafc;
+            color-scheme: dark;
+            --bg: #0b1120;
+            --bg-glow-1: rgba(56, 189, 248, 0.18);
+            --bg-glow-2: rgba(129, 140, 248, 0.16);
+            --surface: rgba(30, 41, 59, 0.55);
+            --surface-solid: #111a2e;
+            --surface-hover: rgba(30, 41, 59, 0.9);
+            --text: #f1f5f9;
             --text-muted: #94a3b8;
-            --border-color: #334155;
-            --tag-bg: #0f172a;
+            --accent: #38bdf8;
+            --accent-2: #818cf8;
+            --border: rgba(148, 163, 184, 0.16);
+            --border-strong: rgba(148, 163, 184, 0.3);
+            --shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+            --radius: 16px;
+        }
+
+        @media (prefers-color-scheme: light) {
+            :root {
+                color-scheme: light;
+                --bg: #f8fafc;
+                --bg-glow-1: rgba(14, 165, 233, 0.14);
+                --bg-glow-2: rgba(99, 102, 241, 0.12);
+                --surface: rgba(255, 255, 255, 0.7);
+                --surface-solid: #ffffff;
+                --surface-hover: #ffffff;
+                --text: #0f172a;
+                --text-muted: #475569;
+                --accent: #0284c7;
+                --accent-2: #4f46e5;
+                --border: rgba(15, 23, 42, 0.1);
+                --border-strong: rgba(15, 23, 42, 0.2);
+                --shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.18);
+            }
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
         }
 
         body {
-            background-color: var(--bg-color);
-            color: var(--text-main);
-            line-height: 1.6;
-            padding: 2rem 1rem;
+            font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg);
+            background-image:
+                radial-gradient(60rem 30rem at 10% -10%, var(--bg-glow-1), transparent 60%),
+                radial-gradient(50rem 30rem at 110% 10%, var(--bg-glow-2), transparent 60%);
+            background-attachment: fixed;
+            color: var(--text);
+            line-height: 1.65;
+            min-height: 100vh;
+            padding: 4rem 1.25rem 3rem;
+            -webkit-font-smoothing: antialiased;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 960px;
             margin: 0 auto;
         }
 
+        /* Hero */
         header {
-            margin-bottom: 3rem;
-            padding-bottom: 2rem;
-            border-bottom: 1px solid var(--border-color);
+            position: relative;
+            padding: 3rem 2.5rem;
+            margin-bottom: 3.5rem;
+            border-radius: 24px;
+            border: 1px solid var(--border);
+            background: var(--surface);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
         }
 
         h1 {
-            font-size: 2.5rem;
-            color: var(--text-main);
-            margin-bottom: 0.5rem;
+            font-size: clamp(2.2rem, 5vw, 3.4rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-bottom: 0.75rem;
+            background: linear-gradient(120deg, var(--text) 30%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
         }
 
         .subtitle {
-            font-size: 1.25rem;
+            display: inline-block;
+            font-size: 1.05rem;
+            font-weight: 600;
             color: var(--accent);
-            font-weight: 500;
-            margin-bottom: 1rem;
+            padding: 0.3rem 0.8rem;
+            margin-bottom: 1.25rem;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent) 12%, transparent);
+            border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
         }
 
         .bio {
             color: var(--text-muted);
-            font-size: 1.05rem;
-            max-width: 750px;
+            font-size: 1.08rem;
+            max-width: 46rem;
         }
 
+        /* Sections */
         section {
-            margin-bottom: 3rem;
+            margin-bottom: 3.5rem;
         }
 
         h2 {
-            font-size: 1.75rem;
-            color: var(--text-main);
-            margin-bottom: 1.5rem;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            margin-bottom: 1.25rem;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.75rem;
         }
 
         h2::after {
             content: "";
             flex: 1;
             height: 1px;
-            background: var(--border-color);
-            margin-left: 0.5rem;
+            background: linear-gradient(90deg, var(--border-strong), transparent);
         }
 
+        /* Pills (technologies & certifications) */
         .badges-flex {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.7rem;
+            gap: 0.6rem;
             align-items: center;
         }
 
@@ -93,80 +156,128 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 28px;
-            padding: 0.35rem 0.8rem;
+            min-height: 34px;
+            padding: 0.4rem 0.95rem;
             border-radius: 999px;
-            border: 1px solid var(--border-color);
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.03em;
-            color: var(--text-main);
-            background: var(--card-bg);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
-            box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text);
+            background: var(--surface-solid);
+            box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
         }
 
         .badge-pill:hover {
             transform: translateY(-2px);
-            box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.2);
+            border-color: var(--accent);
+            box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--accent) 60%, transparent);
         }
 
         .badge-pill.linux {
             background: #fcc624;
+            border-color: #fcc624;
             color: #111827;
         }
 
         .badge-pill.terraform {
             background: #623ce4;
+            border-color: #623ce4;
             color: #ffffff;
         }
 
         .badge-pill.vault {
             background: #000000;
+            border-color: #000000;
             color: #ffffff;
         }
 
         .badge-pill.azure {
             background: #0078d4;
+            border-color: #0078d4;
             color: #ffffff;
         }
 
         .badge-pill.podman {
             background: #892ca0;
+            border-color: #892ca0;
             color: #ffffff;
         }
 
         .badge-pill.kubernetes {
             background: #326ce5;
+            border-color: #326ce5;
             color: #ffffff;
         }
 
         .badge-pill.newrelic {
             background: #1ce783;
+            border-color: #1ce783;
             color: #0b1320;
         }
 
         .badge-pill.lpic {
             background: #ff6f00;
+            border-color: #ff6f00;
             color: #ffffff;
         }
 
         .badge-pill.aws {
             background: #232f3e;
+            border-color: #232f3e;
             color: #ffffff;
         }
 
+        /* Timeline */
         .timeline {
+            position: relative;
             display: flex;
             flex-direction: column;
             gap: 1.5rem;
+            padding-left: 2rem;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 0.45rem;
+            top: 0.5rem;
+            bottom: 0.5rem;
+            width: 2px;
+            border-radius: 2px;
+            background: linear-gradient(180deg, var(--accent), var(--accent-2) 70%, transparent);
+            opacity: 0.6;
         }
 
         .experience-card {
-            background: var(--card-bg);
-            padding: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border-color);
+            position: relative;
+            background: var(--surface);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            padding: 1.75rem;
+            border-radius: var(--radius);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+        }
+
+        .experience-card::before {
+            content: "";
+            position: absolute;
+            left: -1.85rem;
+            top: 2rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 3px solid var(--accent);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent);
+        }
+
+        .experience-card:hover {
+            transform: translateY(-3px);
+            border-color: color-mix(in srgb, var(--accent) 45%, transparent);
+            background: var(--surface-hover);
         }
 
         .job-header {
@@ -174,86 +285,517 @@
             justify-content: space-between;
             align-items: flex-start;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
+            gap: 0.5rem 1rem;
+            margin-bottom: 0.9rem;
+        }
+
+        .job-header > div:first-child > div:last-child {
+            color: var(--text-muted);
+            font-weight: 500;
         }
 
         .job-title {
-            font-size: 1.2rem;
+            font-size: 1.25rem;
             font-weight: 700;
-            color: var(--accent);
+            color: var(--text);
+            letter-spacing: -0.01em;
         }
 
         .company-date {
-            font-size: 0.9rem;
-            color: var(--text-muted);
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--accent);
+            padding: 0.25rem 0.7rem;
+            border-radius: 999px;
+            background: color-mix(in srgb, var(--accent) 10%, transparent);
+            white-space: nowrap;
         }
 
         .job-desc {
             color: var(--text-muted);
             margin-bottom: 1rem;
-            font-size: 0.95rem;
+            font-size: 0.97rem;
         }
 
         .responsibilities {
-            margin-bottom: 1rem;
+            margin-bottom: 1.1rem;
             padding-left: 1.2rem;
             color: var(--text-muted);
             font-size: 0.95rem;
         }
 
         .responsibilities li {
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.4rem;
+            padding-left: 0.2rem;
+        }
+
+        .responsibilities li::marker {
+            color: var(--accent);
         }
 
         .tags-title {
-            font-size: 0.85rem;
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.12em;
             color: var(--text-muted);
-            margin-bottom: 0.5rem;
-            font-weight: 600;
+            margin-bottom: 0.55rem;
+            font-weight: 700;
         }
 
         .tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
+            gap: 0.45rem;
+            margin-bottom: 1.1rem;
         }
 
         .tag {
-            background: var(--tag-bg);
-            padding: 0.3rem 0.6rem;
-            border-radius: 4px;
+            background: color-mix(in srgb, var(--text) 5%, transparent);
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
             font-size: 0.8rem;
-            color: var(--text-main);
-            border: 1px solid var(--border-color);
+            font-weight: 500;
+            color: var(--text);
+            border: 1px solid var(--border);
         }
 
         .project-highlight {
-            background: rgba(56, 189, 248, 0.05);
-            border-left: 3px solid var(--accent);
+            background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 12%, transparent), transparent);
+            border-left: 3px solid var(--accent-2);
             padding: 0.8rem 1rem;
-            border-radius: 0 6px 6px 0;
-            font-size: 0.9rem;
-            color: var(--text-main);
+            border-radius: 0 10px 10px 0;
+            font-size: 0.92rem;
+            color: var(--text);
+        }
+
+        .project-highlight strong {
+            color: var(--accent);
         }
 
         footer {
             text-align: center;
             padding-top: 2rem;
-            border-top: 1px solid var(--border-color);
+            border-top: 1px solid var(--border);
             color: var(--text-muted);
             font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 2rem 0.9rem;
+            }
+
+            header {
+                padding: 2rem 1.4rem;
+            }
+
+            .timeline {
+                padding-left: 1.5rem;
+            }
+
+            .experience-card {
+                padding: 1.25rem;
+            }
+
+            .experience-card::before {
+                left: -1.4rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
+            }
+        }
+
+        /* Portfolio layout */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 2rem;
+        }
+
+        body {
+            padding: 0 1.5rem 2rem;
+            background-image:
+                linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px),
+                radial-gradient(60rem 40rem at 90% 0%, var(--bg-glow-1), transparent 65%);
+            background-size: 4rem 4rem, 4rem 4rem, auto;
+        }
+
+        .container {
+            max-width: 1120px;
+        }
+
+        a {
+            color: inherit;
+        }
+
+        a:focus-visible, summary:focus-visible {
+            outline: 3px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+        .skip-link {
+            position: absolute;
+            top: -5rem;
+            left: 1rem;
+            z-index: 2;
+            padding: 0.6rem 1rem;
+            background: var(--surface-solid);
+            color: var(--text);
+        }
+
+        .skip-link:focus {
+            top: 1rem;
+        }
+
+        .site-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .brand {
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        header {
+            padding: clamp(4rem, 9vw, 7rem) 0;
+            margin: 0;
+            border: 0;
+            border-radius: 0;
+            background: none;
+            box-shadow: none;
+            backdrop-filter: none;
+            -webkit-backdrop-filter: none;
+        }
+
+        header::before {
+            display: none;
+        }
+
+        .eyebrow {
+            margin-bottom: 1rem;
+            color: var(--accent);
+            font-size: 0.75rem;
+            font-weight: 800;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+        }
+
+        .hero-identity {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 3vw, 1.75rem);
+        }
+
+        .hero-avatar {
+            flex: 0 0 auto;
+            width: clamp(72px, 10vw, 112px);
+            height: auto;
+            border: 1px solid var(--border-strong);
+            border-radius: 20%;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            max-width: 15ch;
+            margin-bottom: 0;
+            font-size: clamp(2.8rem, 7vw, 5.5rem);
+            letter-spacing: -0.055em;
+            line-height: 1.02;
+        }
+
+        .subtitle {
+            margin: 1rem 0;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            min-height: 48px;
+            padding: 0.7rem 1.1rem;
+            border: 1px solid var(--border-strong);
+            border-radius: 10px;
+            background: var(--surface-solid);
+            font-weight: 700;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            border-color: var(--accent);
+        }
+
+        .button-primary {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: var(--bg);
+        }
+
+        section {
+            margin-bottom: 5rem;
+        }
+
+        h2 {
+            margin-bottom: 1.5rem;
+        }
+
+        .focus-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+        }
+
+        .focus-card {
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--surface);
+        }
+
+        .focus-card h3 {
+            margin-bottom: 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        .focus-card p {
+            color: var(--text-muted);
+            font-size: 0.93rem;
+        }
+
+        .timeline {
+            gap: 0.75rem;
+            padding-left: 0;
+        }
+
+        .timeline::before, .experience-card::before {
+            display: none;
+        }
+
+        .experience-card {
+            padding: 0;
+            overflow: hidden;
+        }
+
+        .experience-card:hover {
+            transform: none;
+        }
+
+        .experience-card summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 1.5rem 1.75rem;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .experience-card summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .experience-card summary::after {
+            content: "+";
+            flex: 0 0 auto;
+            color: var(--accent);
+            font-size: 1.5rem;
+            line-height: 1;
+        }
+
+        .experience-card[open] summary::after {
+            content: "−";
+        }
+
+        .job-header {
+            flex: 1;
+            margin: 0;
+        }
+
+        .experience-body {
+            padding: 0 1.75rem 1.75rem;
+        }
+
+        .credentials-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .credentials-grid section {
+            margin-bottom: 0;
+        }
+
+        .badge-pill, .badge-pill.linux, .badge-pill.terraform, .badge-pill.vault,
+        .badge-pill.azure, .badge-pill.podman, .badge-pill.kubernetes,
+        .badge-pill.newrelic, .badge-pill.lpic, .badge-pill.aws {
+            background: var(--surface-solid);
+            border-color: var(--border);
+            color: var(--text);
+        }
+
+        .badge-pill {
+            gap: 0.5rem;
+            padding-left: 0.45rem;
+        }
+
+        .icon-tile {
+            display: inline-flex;
+            flex: 0 0 auto;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 4px;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .icon-tile img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .certification-list {
+            display: grid;
+            gap: 0.65rem;
+            list-style: none;
+        }
+
+        .certification-card {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            padding: 0.8rem 1rem;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            background: var(--surface);
+        }
+
+        .certification-card .icon-tile {
+            width: 44px;
+            height: 44px;
+            padding: 8px;
+            border-radius: 10px;
+        }
+
+        .certification-name {
+            display: block;
+            font-weight: 700;
+            line-height: 1.3;
+        }
+
+        .certification-issuer {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 1rem;
+            text-align: left;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 0 1rem 2rem;
+            }
+
+            .site-nav {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                gap: 1rem;
+            }
+
+            header {
+                padding: 4rem 0;
+            }
+
+            .focus-grid, .credentials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            section, .credentials-grid {
+                margin-bottom: 3.5rem;
+            }
+
+            .experience-card summary {
+                padding: 1.25rem;
+            }
+
+            .experience-body {
+                padding: 0 1.25rem 1.25rem;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
         }
     </style>
 </head>
 
 <body>
+    <a class="skip-link" href="#main">Skip to content</a>
     <div class="container">
-        <header>
-            <h1>Daniel Meireles</h1>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a class="brand" href="#top">Daniel Meireles<span aria-hidden="true">.</span></a>
+            <div class="nav-links">
+                <a href="#experience">Experience</a>
+                <a href="#technologies">Technologies</a>
+                <a href="#certifications">Certifications</a>
+            </div>
+        </nav>
+
+        <main id="main">
+        <header id="top">
+            <p class="eyebrow">Lisbon, Portugal · SRE & Cloud Architecture</p>
+            <div class="hero-identity">
+                <img class="hero-avatar" src="assets/images/avatar.png" alt="" width="112" height="112">
+                <h1>Daniel Meireles</h1>
+            </div>
             <div class="subtitle">Senior Site Reliability Engineer & Cloud Solution Architect</div>
             <p class="bio">
                 Nice to meet you! I'm a Senior Site Reliability Engineer based in Lisbon, Portugal.
@@ -262,29 +804,27 @@
                 I love turning ideas into reality, shaping cloud systems, and driving solutions that boost security,
                 compliance, cost efficiency, and time-to-value.
             </p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#experience">Explore experience</a>
+                <a class="button" href="#certifications">View certifications</a>
+            </div>
         </header>
 
-        <section id="technologies">
-            <h2>Technologies</h2>
-            <div class="badges-flex">
-                <span class="badge-pill linux">Linux</span>
-                <span class="badge-pill terraform">Terraform</span>
-                <span class="badge-pill vault">Vault</span>
-                <span class="badge-pill azure">Azure</span>
-                <span class="badge-pill podman">Podman</span>
-                <span class="badge-pill kubernetes">Kubernetes</span>
-                <span class="badge-pill newrelic">New Relic</span>
-            </div>
-        </section>
-
-        <section id="certifications">
-            <h2>Certifications</h2>
-            <div class="badges-flex">
-                <span class="badge-pill terraform">Terraform Associate</span>
-                <span class="badge-pill vault">Vault Associate</span>
-                <span class="badge-pill lpic">LPIC-1</span>
-                <span class="badge-pill azure">Azure Fundamentals</span>
-                <span class="badge-pill aws">AWS Technical Accreditation</span>
+        <section aria-labelledby="focus-heading">
+            <h2 id="focus-heading">Areas of focus</h2>
+            <div class="focus-grid">
+                <div class="focus-card">
+                    <h3>Cloud architecture</h3>
+                    <p>Designing scalable, secure infrastructure with cost and performance in mind.</p>
+                </div>
+                <div class="focus-card">
+                    <h3>Automation & platforms</h3>
+                    <p>Building infrastructure and tooling that make reliable operations repeatable.</p>
+                </div>
+                <div class="focus-card">
+                    <h3>Observability</h3>
+                    <p>Making distributed systems visible through metrics, logs, tracing, and alerting.</p>
+                </div>
             </div>
         </section>
 
@@ -293,14 +833,17 @@
             <div class="timeline">
 
                 <!-- INSCALE -->
-                <div class="experience-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Sr. Site Reliability Engineer (Observability)</div>
-                            <div>INSCALE</div>
+                <details class="experience-card">
+                    <summary>
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Sr. Site Reliability Engineer (Observability)</div>
+                                <div>INSCALE</div>
+                            </div>
+                            <div class="company-date">2026 – Present</div>
                         </div>
-                        <div class="company-date">2026 – Present</div>
-                    </div>
+                    </summary>
+                    <div class="experience-body">
                     <p class="job-desc">
                         Focused on Observability, applying software engineering rigor to telemetry, insights, and system
                         understanding. Designing, building, and maintaining platforms that provide deep visibility into
@@ -329,17 +872,21 @@
                         <strong>Project Highlight:</strong> Observability Engineer for JYSK, one of Europe's leading
                         home and living retailers. 🛏️
                     </div>
-                </div>
+                    </div>
+                </details>
 
                 <!-- Zoi -->
-                <div class="experience-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Cloud Solution Architect</div>
-                            <div>Zoi</div>
+                <details class="experience-card">
+                    <summary>
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Cloud Solution Architect</div>
+                                <div>Zoi</div>
+                            </div>
+                            <div class="company-date">2024 – 2025</div>
                         </div>
-                        <div class="company-date">2024 – 2025</div>
-                    </div>
+                    </summary>
+                    <div class="experience-body">
                     <p class="job-desc">
                         Designed and implemented cloud computing solutions, bridging the gap between complex business
                         requirements and cloud technology capabilities.
@@ -361,17 +908,21 @@
                         <strong>Project Highlight:</strong> Cloud Data Center implementation for the world's largest
                         commercial vehicle manufacturer 🚛
                     </div>
-                </div>
+                    </div>
+                </details>
 
                 <!-- tb.lx / SRE -->
-                <div class="experience-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Site Reliability Engineer</div>
-                            <div>tb.lx by Daimler Trucks & Buses</div>
+                <details class="experience-card">
+                    <summary>
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Site Reliability Engineer</div>
+                                <div>tb.lx by Daimler Trucks & Buses</div>
+                            </div>
+                            <div class="company-date">2019 – 2023</div>
                         </div>
-                        <div class="company-date">2019 – 2023</div>
-                    </div>
+                    </summary>
+                    <div class="experience-body">
                     <p class="job-desc">
                         Applied software engineering principles to infrastructure and operations problems, creating
                         highly reliable, scalable, and efficient systems.
@@ -394,17 +945,21 @@
                         <strong>Project Highlight:</strong> tb.lx Platform (Internal Developer Platform) & Truck API
                         (Daimler's SSoT for APIs) 🌎️
                     </div>
-                </div>
+                    </div>
+                </details>
 
                 <!-- Capgemini -->
-                <div class="experience-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Infrastructure Specialist</div>
-                            <div>Capgemini</div>
+                <details class="experience-card">
+                    <summary>
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Infrastructure Specialist</div>
+                                <div>Capgemini</div>
+                            </div>
+                            <div class="company-date">2014 – 2019</div>
                         </div>
-                        <div class="company-date">2014 – 2019</div>
-                    </div>
+                    </summary>
+                    <div class="experience-body">
                     <p class="job-desc">
                         Managed, maintained, and secured enterprise IT infrastructure, ensuring smooth system operations
                         and disaster recovery capabilities.
@@ -426,17 +981,21 @@
                         <strong>Project Highlight:</strong> Central Bank of Brazil (BACEN) infrastructure team —
                         managing & optimizing on-premises infrastructure 🏦
                     </div>
-                </div>
+                    </div>
+                </details>
 
                 <!-- IBM -->
-                <div class="experience-card">
-                    <div class="job-header">
-                        <div>
-                            <div class="job-title">Power Systems Specialist</div>
-                            <div>IBM</div>
+                <details class="experience-card">
+                    <summary>
+                        <div class="job-header">
+                            <div>
+                                <div class="job-title">Power Systems Specialist</div>
+                                <div>IBM</div>
+                            </div>
+                            <div class="company-date">2009 – 2014</div>
                         </div>
-                        <div class="company-date">2009 – 2014</div>
-                    </div>
+                    </summary>
+                    <div class="experience-body">
                     <p class="job-desc">
                         Subject matter expert for enterprise clients on IBM Power Systems platforms and virtualization
                         technologies.
@@ -458,13 +1017,56 @@
                         <strong>Project Highlight:</strong> IBM CAC (Centro de Atendimento ao Cliente) enterprise-level
                         support ☎️
                     </div>
-                </div>
+                    </div>
+                </details>
 
             </div>
         </section>
 
+        <div class="credentials-grid">
+            <section id="technologies">
+                <h2>Technologies</h2>
+                <div class="badges-flex">
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/linux.svg" alt="" width="20" height="20"></span>Linux</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/terraform.svg" alt="" width="20" height="20"></span>Terraform</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/vault.svg" alt="" width="20" height="20"></span>Vault</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/azure.svg" alt="" width="20" height="20"></span>Azure</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/podman.svg" alt="" width="20" height="20"></span>Podman</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/kubernetes.svg" alt="" width="20" height="20"></span>Kubernetes</span>
+                    <span class="badge-pill"><span class="icon-tile"><img src="assets/icons/newrelic.svg" alt="" width="20" height="20"></span>New Relic</span>
+                </div>
+            </section>
+            <section id="certifications">
+                <h2>Certifications</h2>
+                <ul class="certification-list">
+                    <li class="certification-card">
+                        <span class="icon-tile"><img src="assets/icons/terraform.svg" alt="" width="28" height="28"></span>
+                        <span><span class="certification-name">Terraform Associate</span><span class="certification-issuer">HashiCorp</span></span>
+                    </li>
+                    <li class="certification-card">
+                        <span class="icon-tile"><img src="assets/icons/vault.svg" alt="" width="28" height="28"></span>
+                        <span><span class="certification-name">Vault Associate</span><span class="certification-issuer">HashiCorp</span></span>
+                    </li>
+                    <li class="certification-card">
+                        <span class="icon-tile"><img src="assets/icons/linux.svg" alt="" width="28" height="28"></span>
+                        <span><span class="certification-name">LPIC-1</span><span class="certification-issuer">Linux Professional Institute</span></span>
+                    </li>
+                    <li class="certification-card">
+                        <span class="icon-tile"><img src="assets/icons/azure.svg" alt="" width="28" height="28"></span>
+                        <span><span class="certification-name">Azure Fundamentals</span><span class="certification-issuer">Microsoft</span></span>
+                    </li>
+                    <li class="certification-card">
+                        <span class="icon-tile"><img src="assets/icons/amazonwebservices.svg" alt="" width="28" height="28"></span>
+                        <span><span class="certification-name">AWS Technical Accreditation</span><span class="certification-issuer">Amazon Web Services</span></span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+        </main>
+
         <footer>
-            <p>&copy; 2025 Daniel Meireles. All rights reserved.</p>
+            <p>&copy; Daniel Meireles. All rights reserved.</p>
+            <a href="https://github.com/danielbmeireles/meireles.github.io">View site source on GitHub</a>
         </footer>
     </div>
 </body>
